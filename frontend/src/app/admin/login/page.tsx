@@ -1,9 +1,10 @@
-'use client';
+"use client";
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAdminStore } from '@/store/adminStore';
 import { Eye, EyeOff, ShieldCheck, AlertCircle } from 'lucide-react';
+import ClientOnly from '@/components/ClientOnly';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -30,7 +31,6 @@ export default function AdminLoginPage() {
         setError('Invalid admin credentials. Please try again.');
       }
     } catch (err) {
-      set({ isLoading: false });
       setError('An unexpected error occurred.');
     }
   };
@@ -166,28 +166,26 @@ export default function AdminLoginPage() {
                 'Sign In to Admin Panel'
               )}
             </button>
-            {handlerCalled && (
-              <div className="mt-3 text-sm" style={{ color: 'var(--fg-muted)' }}>
-                Handler invoked — processing login…
-              </div>
-            )}
+            
           </form>
 
           {/* Demo credentials */}
-          <div
-            className="mt-6 rounded-xl px-4 py-3 text-sm space-y-1"
-            style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}
-          >
-            <p className="font-semibold text-xs uppercase tracking-wider mb-2" style={{ color: 'var(--fg-muted)' }}>
-              Demo Credentials
-            </p>
-            <p style={{ color: 'var(--fg-muted)' }}>
-              <strong style={{ color: 'var(--fg)' }}>Super Admin:</strong> admin@threadx.in / admin123
-            </p>
-            <p style={{ color: 'var(--fg-muted)' }}>
-              <strong style={{ color: 'var(--fg)' }}>Manager:</strong> manager@threadx.in / manager123
-            </p>
-          </div>
+          <ClientOnly>
+            <div
+              className="mt-6 rounded-xl px-4 py-3 text-sm space-y-1"
+              style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}
+            >
+              <p className="font-semibold text-xs uppercase tracking-wider mb-2" style={{ color: 'var(--fg-muted)' }}>
+                Demo Credentials
+              </p>
+              <p style={{ color: 'var(--fg-muted)' }}>
+                <strong style={{ color: 'var(--fg)' }}>Super Admin:</strong> admin@threadx.in / admin123
+              </p>
+              <p style={{ color: 'var(--fg-muted)' }}>
+                <strong style={{ color: 'var(--fg)' }}>Manager:</strong> manager@threadx.in / manager123
+              </p>
+            </div>
+          </ClientOnly>
 
           {/* Back link */}
           <div className="text-center mt-5">
